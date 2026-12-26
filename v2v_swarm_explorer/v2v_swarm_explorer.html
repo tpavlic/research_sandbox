@@ -1399,6 +1399,22 @@ input[type="range"] {
                 <div class="annot"><span class="tag tag-what">What</span>Shows that the linear relationship between foraging frequency and colony hunger emerges from a simple movement rule rather than from a complex internal decision, with the forager's spatial trajectory inside the nest mediating the connection between her crop state and her exit decision.</div>
                 <div class="annot"><span class="tag tag-bio">Inspiration</span>Demonstrates that nontrivial colony-level energy-budget regulation can emerge from purely local, geometry-based individual rules — the same design philosophy underlying the per-robot V2V safety filter used here.</div>
               </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Meurville, M.-P., &amp; LeBoeuf, A. C. (2021). Trophallaxis: the functions and evolution of social fluid exchange in ant colonies (Hymenoptera: Formicidae). <em>Myrmecological News</em>, 31, 1–30. <a href="https://doi.org/10.25849/myrmecol.news_031:001" target="_blank" rel="noopener">doi:10.25849/myrmecol.news_031:001</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Review of trophallaxis across the ants that sets out what the exchanged fluids carry and identifies six contexts in which the behavior occurs: nourishment, short- and long-term decision making, immune defense, social maintenance, aggression, and the inoculation and maintenance of the gut microbiota. It argues that stomodeal (mouth-to-mouth) trophallaxis has become a fixed part of colony life mainly in species that drink liquid food.</div>
+                <div class="annot"><span class="tag tag-bio">Inspiration</span>The broad map of what trophallaxis does in a colony. Energy distribution is only one of its roles, and the same exchange network also carries information that feeds colony decisions, which suggests that a V2V contact could carry state (each robot's charge and reachability) along with the energy itself. It is also the biological source that the robot-trophallaxis literature, including Rau et al. 2026, cites for the term.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Camazine, S., Crailsheim, K., Hrassnigg, N., Robinson, G. E., Leonhard, B., &amp; Kropiunigg, H. (1998). Protein trophallaxis and the regulation of pollen foraging by honey bees (<em>Apis mellifera</em> L.). <em>Apidologie</em>, 29(1–2), 113–126. <a href="https://doi.org/10.1051/apido:19980107" target="_blank" rel="noopener">doi:10.1051/apido:19980107</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Experimental study of how honey bee colonies regulate pollen collection through the exchange of protein-rich food. Nurse bees pass more proteinaceous food to foragers when the colony's pollen stores are large, and more pollen foragers are found on the brood nest when pollen need is high, consistent with foragers reading the colony's need from what they receive by trophallaxis.</div>
+                <div class="annot"><span class="tag tag-bio">Inspiration</span>The non-ant precedent cited alongside the ant literature. Here fluid exchange both moves the resource and tells foragers how much the colony needs it, so each forager's effort is regulated by what nestmates give it rather than by a global signal. The V2V analog is a worker or refueler gauging the swarm's energy deficit from the transfers it is asked for.</div>
+              </div>
             </div>
 
             <div class="ref-section">
@@ -1697,6 +1713,14 @@ input[type="range"] {
                 <div class="annot"><span class="tag tag-what">What</span>Formulates optimal recharging-schedule design for a heterogeneous fleet as an Integer Linear Programming problem, minimizing charging-station utilization (or equivalently maximizing servicing time) subject to all robots' periodic recharge requirements, and evaluates the formulation against a reference scheduling algorithm.</div>
                 <div class="annot"><span class="tag tag-gap">Gap</span>Scheduling-centric: the problem is to determine initial charge states and sequencing so robots can share a fixed station without conflict. There is no peer transfer between field robots and no closed-loop motion-safety invariant — the energy constraint is handled in planning rather than in real-time control.</div>
               </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Boggio-Dandry, A., &amp; Soyata, T. (2018). Perpetual flight for UAV drone swarms using continuous energy replenishment. <em>9th IEEE Annual Ubiquitous Computing, Electronics &amp; Mobile Communication Conference (UEMCON)</em>, 478–484. <a href="https://doi.org/10.1109/UEMCON.2018.8796684" target="_blank" rel="noopener">doi:10.1109/UEMCON.2018.8796684</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Keeps a UAV swarm in the air indefinitely by maintaining a reserve fleet much larger than the flying swarm, so that energy-depleted drones are continuously replaced and recharged. The required fleet size for several drone models is computed analytically and by simulation, with a rule-of-thumb formula derived from queueing theory and energy conservation.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>Persistence comes from replacement rather than transfer: a depleted drone leaves and a charged one takes its place, so no drone extends another's range and the depot remains the only energy source. The fleet-size bound is a useful counterpart to the open question of how many refuelers a V2V swarm needs.</div>
+              </div>
             </div>
 
             <div class="ref-section">
@@ -1725,6 +1749,46 @@ input[type="range"] {
                 <div class="annot"><span class="tag tag-what">What</span>Combines CBF-style energy constraints with online task allocation for heterogeneous teams, surviving robot dropouts via slack-variable prioritization.</div>
                 <div class="annot"><span class="tag tag-gap">Gap</span>Energy is consumed but not transferable — robots reallocate tasks, not battery, so the failure mode is task abandonment rather than peer rescue.</div>
               </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Yu, K., Budhiraja, A. K., Buebel, S., &amp; Tokekar, P. (2019). Algorithms and experiments on routing of unmanned aerial vehicles with mobile recharging stations. <em>Journal of Field Robotics</em>, 36(3), 602–616. <a href="https://doi.org/10.1002/rob.21856" target="_blank" rel="noopener">doi:10.1002/rob.21856</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Plans a minimum-time tour for an energy-limited UAV over a set of sites, recharging either at stationary stations or from UGVs acting as mobile recharging stations, at a site or along an edge. The problem is posed as a new TSP variant and solved through a Generalized TSP formulation with discretized battery levels; the paper also bounds the number of UGVs needed and reports simulations and a field experiment with one UAV and one UGV.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The UGV is a dedicated tanker and the rendezvous points are fixed offline as part of the tour. Workers never share with one another, and the energy constraint is met by the plan rather than enforced as a network invariant during execution.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Porcelli, L., Ficco, M., D'Angelo, G., &amp; Palmieri, F. (2025). Context-aware coverage path planning for a swarm of UAVs using mobile ground stations for battery-swapping. <em>Soft Computing</em>, 29(3), 1605–1625. <a href="https://doi.org/10.1007/s00500-025-10537-8" target="_blank" rel="noopener">doi:10.1007/s00500-025-10537-8</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Coverage path planning for a UAV swarm served by mobile ground stations that swap batteries: complete coverage paths over a large area that minimize path overlap and the number of swaps, with re-planning that accounts for weather (temperature and wind), obstacles, residual drone energy, and the relative positions of drones and stations. Two synchronized optimization models (UAV paths and station routes) are solved iteratively, with a heuristic for large instances of the NP-hard problem.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The stations are dedicated ground vehicles and the exchange is a battery swap at a planned meeting point. Drones never transfer energy to one another, and safety rests on re-planning rather than on a closed-loop condition that every drone can still reach a station.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Diller, J., Han, Q., Byers, R., Dotterweich, J., &amp; Humann, J. (2025). Hitchhiker's guide to patrolling: path-finding for energy-sharing drone-UGV teams. <em>Proceedings of the 24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)</em>, 611–619.
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Plans patrolling over an indefinite time horizon for teams in which UGVs act as moving base stations that both recharge drones and ferry them between points of interest. Rather than minimizing the worst-case revisit latency, it minimizes the rate at which penalties for neglected points accrue. A second-order cone program finds optimal solutions in polynomial time when the order of drone and UGV actions is fixed, and two algorithms built on it find locally optimal plans under the limited energy of both drones and UGVs, improving solution quality by more than 50% over a baseline in simulation, with a proof of concept on a physical UGV–drone testbed.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>Models the carrier's own energy limit, which the paper notes earlier drone–UGV work often simplifies or ignores. Energy still flows one way, from a dedicated carrier to the drones, along a schedule of rendezvous computed in advance; drones never share with each other, and nothing during execution checks that every drone can still reach a charger if the plan breaks down.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Huang, A., Li, X., Chen, X., Song, W., Tang, Z., Chang, L., &amp; Wang, T. (2025). MobiPower: scheduling mobile charging stations for UAV-mounted edge servers in Internet of Vehicles. <em>Peer-to-Peer Networking and Applications</em>, 18(2), 82. <a href="https://doi.org/10.1007/s12083-025-01905-0" target="_blank" rel="noopener">doi:10.1007/s12083-025-01905-0</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>A two-layer scheme in which UAV-mounted edge servers serve vehicles in an Internet of Vehicles and slow-moving trucks acting as mobile charging stations recharge the UAVs. Future traffic is predicted from historical data, regions are clustered by traffic pattern, and an auction-based algorithm schedules the charging stations between clusters to maximize offloaded tasks and shorten the stations' travel; it is evaluated on the TaxiBJ trace.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The chargers are slow, dedicated vehicles scheduled offline between clusters. UAVs never share energy with one another, and the objective is service throughput, not a guarantee that each UAV can always reach a charger.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Wang, Y., &amp; Su, Z. (2023). An envy-free online UAV charging scheme with vehicle-mounted mobile wireless chargers. <em>China Communications</em>, 20(8), 89–102. <a href="https://doi.org/10.23919/JCC.fa.2023-0056.202308" target="_blank" rel="noopener">doi:10.23919/JCC.fa.2023-0056.202308</a> &middot; <a href="https://arxiv.org/abs/2307.01982" target="_blank" rel="noopener">arXiv:2307.01982</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>An air–ground recharging framework in which ground vehicles with wireless chargers on their roofs share idle chargers with a swarm of UAVs that compete for recharging. A low-complexity online auction allocates and prices the chargers in real time, and is proven strategy-proof, envy-free, and stable in its UAV–vehicle matching.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The chargers ride on vehicles with their own routes and lend spare capacity, so energy flows one way, from vehicles to UAVs, and UAVs never help each other. Its envy-free allocation is a formal fairness criterion that bears directly on the open question of which field robot gets the next refueler, which Ziouzios et al. 2025 raise only for fixed stations.</div>
+              </div>
             </div>
 
             <div class="ref-section">
@@ -1732,9 +1796,17 @@ input[type="range"] {
 
               <div class="ref">
                 <div class="cite">
+                  Kubo, M., &amp; Melhuish, C. (2004). Robot trophallaxis: managing energy autonomy in multiple robots. <em>Proceedings of Towards Autonomous Robotic Systems (TAROS 2004)</em>, 77–84.
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Simulates robot "trophallaxis", in which one robot donates part of its own energy reserve to another, in a police-style search line: robots sweep a gridded field in an unbroken line, gaining energy from food scattered over the field, and a robot that runs out takes no further part. Two transfer strategies are compared, an "empty call", in which a robot below a threshold stops and waits for a neighbor to come and give, and "donation", in which a robot above a threshold gives to neighbors before they run low. With transfer losses included, both improve the group's performance when food is concentrated in a few places, and donation outperforms the empty call.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The earliest robot-trophallaxis work listed here, and the origin of the donor-side surplus threshold that the V2V filter turns into a geometric condition. Its threshold is a fixed energy level rather than a check that the donor can still reach a depot after giving, and transfers happen only between neighbors in a rigid search line, so there is no free motion to a rendezvous and no network of who can help whom. Its split between the empty call and preventive donation mirrors the choice between rescuing a stranded robot and sharing before anyone is stranded.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
                   Ngo, T. D., &amp; Schiøler, H. (2006). An approach to sociable robots through self-distributed energy. <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2192–2199. <a href="https://doi.org/10.1109/IROS.2006.282559" target="_blank" rel="noopener">doi:10.1109/IROS.2006.282559</a>
                 </div>
-                <div class="annot"><span class="tag tag-what">What</span>Introduces the concept of robot energy trophallaxis — biologically inspired from social-insect food sharing — as a mechanism for sustaining a population of mobile robots beyond individual battery limits, with preliminary simulations of battery-exchange behavior among co-located peers.</div>
+                <div class="annot"><span class="tag tag-what">What</span>Develops the concept of robot energy trophallaxis (first explored in simulation by Kubo &amp; Melhuish 2004) — biologically inspired from social-insect food sharing — as a mechanism for sustaining a population of mobile robots beyond individual battery limits, with preliminary simulations of battery-exchange behavior among co-located peers.</div>
                 <div class="annot"><span class="tag tag-gap">Gap</span>The exchange requires physical co-location for battery swap (not wireless or wired continuous transfer), and the energy-sharing rule is not linked to a formal safety invariant or reachability condition. The closest ancestor to the V2V filter concept presented here.</div>
               </div>
 
@@ -1780,6 +1852,14 @@ input[type="range"] {
 
               <div class="ref">
                 <div class="cite">
+                  Schiøler, H., &amp; Ngo, T. D. (2008). Trophallaxis in robotic swarms – beyond energy autonomy. <em>10th International Conference on Control, Automation, Robotics and Vision (ICARCV)</em>, 1526–1533. <a href="https://doi.org/10.1109/ICARCV.2008.4795751" target="_blank" rel="noopener">doi:10.1109/ICARCV.2008.4795751</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Invited paper that frames trophallaxis as resource sharing among robots, inspired by altruism in natural populations, and identifies its elementary problems: energy containment, robot morphology, rendezvous motion control, and the individual exchange behavior. It presents the battery-exchanging CISSBot as a design study and proof of concept, a collision-free proximity motion controller, and a probabilistic Markovian model of mobility, charging, battery exchange, and energy consumption, written as integro-differential equations for how robots and their energy are distributed over space, with numerical examples.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The closest the Ngo–Schiøler line comes to a spatial model, since energy is tracked over position as well as over the population. It is still a mean-field description of the expected energy at each location, which predicts how energy spreads through the swarm but gives no individual robot a guarantee of getting home, and the exchange behavior is identified as one of the problems to be solved rather than tied to a reachability condition.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
                   Kim, J.-O., &amp; Moon, C. (2015). A vision-based wireless charging system for robot trophallaxis. <em>International Journal of Advanced Robotic Systems</em>, 12, 177. <a href="https://doi.org/10.5772/62043" target="_blank" rel="noopener">doi:10.5772/62043</a>
                 </div>
                 <div class="annot"><span class="tag tag-what">What</span>A vision-guided wireless charging system enabling one mobile robot to recharge another: a transmitter robot uses a camera and Bayesian pose estimator to align its coil with a marker on the receiver, achieving precise inductive alignment without physical docking and validating the approach across several receiver robot types.</div>
@@ -1793,10 +1873,42 @@ input[type="range"] {
                 <div class="annot"><span class="tag tag-what">What</span>Models energy sharing in robot swarms on the reciprocal food-sharing behavior of vampire bats (<em>Desmodus rotundus</em>): robots forage for fuel, encounter each other stochastically, and share energy under a bat-inspired reciprocity policy; simulations quantify the survival benefit and the effect of group size, sharing thresholds, and defectors.</div>
                 <div class="annot"><span class="tag tag-gap">Gap</span>The sharing policy is triggered by encounter proximity and reciprocity history without a geometric feasibility condition — a donor robot does not check whether it retains enough charge to return safely before giving. The population-survival framing also means there is no individual-level guarantee analogous to the V2V safety invariant.</div>
               </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Miyauchi, G., Talamali, M. S., &amp; Groß, R. (2024). A comparative study of energy replenishment strategies for robot swarms. <em>Swarm Intelligence (ANTS 2024)</em>, Lecture Notes in Computer Science, Vol. 14987, 3–15. Springer. <a href="https://doi.org/10.1007/978-3-031-70932-6_1" target="_blank" rel="noopener">doi:10.1007/978-3-031-70932-6_1</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Compares an individual strategy, in which every robot works and travels to a charging region to recharge itself, with a cooperative (trophallactic) strategy, in which dedicated charger robots recharge and carry energy out to workers in the work region. Analytical models give upper bounds on swarm throughput and energy efficiency from known mission parameters, checked against physics-based ARGoS simulations of e-puck robots.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The same depot-and-shuttle geometry as the refueler mode here, with chargers as a fixed caste and workers that never help each other. The comparison is between two fixed policies, not a closed-loop rule that decides on contact who gives energy to whom and whether the giver can still get home.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Liu, M., Deferme, L., Van Eyck, T., Yang, F., Michiels, S., Abadie, A., Alvarado-Marin, S., Maksimovic, F., Miyauchi, G., Jayakumar, J., Talamali, M. S., Watteyne, T., Groß, R., &amp; Hughes, D. (2025). CapBot: enabling battery-free swarm robotics. <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 570–576. <a href="https://doi.org/10.1109/ICRA55743.2025.11127301" target="_blank" rel="noopener">doi:10.1109/ICRA55743.2025.11127301</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>A battery-free swarm robot powered by supercapacitors (Mecanum wheels, a Cortex-M4F processor, and Bluetooth Low Energy) that fully recharges in 16 s, runs for 51 min at top speed, and can pass up to 50% of its available charge to a peer by trophallaxis in under 20 s. Hardware and software are open source.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>Provides fast peer-to-peer transfer hardware of the kind that makes V2V sharing practical on a real swarm, and is the platform Rau et al. 2026 cite for per-robot duty cycles of up to 99%. The decision layer is left open: when a robot should give, to whom, and how much it can give without losing its own way home.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Rau, J., Talamali, M. S., Miyauchi, G., Ali, U., Liu, M., Hughes, D., Watteyne, T., &amp; Groß, R. (2026). Optimal performance of cooperative energy-replenishment in robot swarms. <em>arXiv preprint</em> arXiv:2612.21992. <a href="https://arxiv.org/abs/2612.21992" target="_blank" rel="noopener">arXiv:2612.21992</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>An analytical model of a cooperative energy-replenishment strategy in which dedicated chargers commute between a charge region and a work region and transfer energy to several workers at once. A closed-form solution synchronizes the charger and worker cycles to maximize both throughput (worker duty cycle) and energy efficiency, accounting for transfer loss. It is validated in week-long ARGoS simulations of e-puck robots, is never outperformed by two numerical optimizers (trust-constr and Ipopt) that need orders of magnitude more computation time, and is used to compare the cooperative strategy with individual self-charging and supercapacitor with lithium-ion storage.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The closest analytical counterpart to the refueler mode in this simulator, since its chargers are a dedicated caste shuttling energy from a depot to workers in the field. But the robots are bodiless and move in perfect lockstep on a fixed schedule, with every worker in one work region a fixed commute from the charge region; the authors name this synchronization as the model's main limitation. Workers never share energy with one another and never choose where to go, and safety is a feasibility condition on the planned cycle rather than a closed-loop invariant that holds as robots spread out and the help graph changes.</div>
+              </div>
             </div>
 
             <div class="ref-section">
               <h4>Long-term autonomy and energy management in multi-robot systems</h4>
+
+              <div class="ref">
+                <div class="cite">
+                  McFarland, D., &amp; Spier, E. (1997). Basic cycles, utility and opportunism in self-sufficient robots. <em>Robotics and Autonomous Systems</em>, 20, 179–190. <a href="https://doi.org/10.1016/S0921-8890(96)00069-3" target="_blank" rel="noopener">doi:10.1016/S0921-8890(96)00069-3</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>Argues that any viable self-sufficient robot must run a basic cycle of work, find fuel, and refuel, and proposes that cycle, scored by the utility to the robot's owner, as a functional way to judge how well a robot uses its time and energy in its niche and to compare robots. A mechanistic cue-deficit rule for sequencing behavior, which combines internal deficits (such as low energy) with external cues, is argued to perform comparably to a utility-maximizing method and is shown to behave opportunistically in both a computer simulation and a real robot.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The founding statement of the work–refuel cycle that every robot here runs, but for a single robot with no peers: refueling is always a trip to a source, never a transfer from another robot. Its opportunism, topping up when a source is at hand even though energy is not yet the most pressing need, is the single-robot analog of taking V2V charge from a helper met in the field.</div>
+              </div>
 
               <div class="ref">
                 <div class="cite">
@@ -1828,6 +1940,14 @@ input[type="range"] {
                 </div>
                 <div class="annot"><span class="tag tag-what">What</span>Formulates charging-resource allocation for a heterogeneous fleet of UGVs at a large photovoltaic park as a joint fairness and energy-efficiency optimization, balancing equitable access to charging across robot types against minimizing total mission energy cost.</div>
                 <div class="annot"><span class="tag tag-gap">Gap</span>The problem is allocation to fixed charging infrastructure, not peer transfer; robots queue for stations rather than sharing with each other. The fairness formulation is directly relevant downstream: when refueler robots are the constrained resource in a V2V swarm, the same equity considerations arise — which field robots get served first, and whether the allocation is fair across a heterogeneous fleet.</div>
+              </div>
+
+              <div class="ref">
+                <div class="cite">
+                  Arvin, F., Watson, S., Turgut, A. E., Espinosa, J., Krajník, T., &amp; Lennox, B. (2018). Perpetual robot swarm: long-term autonomy of mobile robots using on-the-fly inductive charging. <em>Journal of Intelligent &amp; Robotic Systems</em>, 92, 395–412. <a href="https://doi.org/10.1007/s10846-017-0673-8" target="_blank" rel="noopener">doi:10.1007/s10846-017-0673-8</a>
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>A low-cost wireless charging floor built from multiple inductive charging cells, so that swarm robots (the Mona platform) recharge on the fly without interrupting their task to visit a docking or battery-swapping station. A probabilistic model of swarm size, robot behavior, and charging-area layout predicts whether operation can be sustained, and long-term experiments with a 12-cell prototype confirm the model and demonstrate perpetual operation.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>Removes the trip home by spreading charging infrastructure under the working area, which is the opposite design choice from V2V: it moves the depot to the robots rather than moving energy between them. The energy source is still fixed infrastructure, robots never transfer energy to each other, and sustainability is a population-level condition rather than a per-robot guarantee.</div>
               </div>
             </div>
 
@@ -2070,14 +2190,14 @@ input[type="range"] {
             <p style="margin-top: 14px;">
               <strong>Synthesis of gaps.</strong> Despite the natural precedent above, the engineering literature has yet to formalize an analogous safety framework. Across the engineering categories above, no surveyed work simultaneously provides (a) every robot performing both the primary task and donating energy, (b) safety as a closure property of the energy-aware proximity graph rather than of individual agents, and (c) the CBF / forward-invariance machinery lifted from a single-agent state variable to a network invariant. That conjunction is the gap a contribution should aim to fill.
 
-              <p style="margin:8px 0 0 0">The Ngo–Schiøler energy-trophallaxis line (2006–2008) is the closest prior body of work in the mobile-robot-swarm setting: bio-inspired peer energy transfer among mobile robots, population-level energy-autonomy conditions, and a physical battery-exchange platform (the CISSbot) — extended by the contemporaneous Witkowski 2007 vampire-bat simulation and the Kim &amp; Moon 2015 vision-guided wireless docking work. What none of it provides is a per-robot safety condition — distributable surplus is tracked at the population level, not guaranteed to each individual as a return-to-depot invariant. Daymude et al. 2021 is the closest structural sibling: a self-stabilizing distributed algorithm in which one source feeds a collective through module-to-module relay — the graph-relay analog of depot-plus-V2V — but energy flows along a fixed lattice with no spatial mobility or distance-dependent transfer cost. Sindi et al. 2008 establish a cost-function analysis for a fixed energy-relay chain serving a leading robot, the closest precursor to the chain-safety geometry formalized here. On the control side, Fouad &amp; Beltrame 2022 is the closest existing work applying CBFs directly to per-robot battery sufficiency in a multi-robot system, but robots queue for a fixed station rather than transferring peer-to-peer in the field. The closest methodological precedent for lifting that to a network invariant is Ong–Capelli–Sabattini–Cortes 2023 (CBF on a network connectivity property); the closest precedent for the hybrid, rendezvous-triggered character of V2V is the Xiao–Belta–Cassandras event-triggered CBF line; the closest physical precedent for P2P energy transfer in motion is Chakraborty et al. 2022 and the Sarin &amp; Avestruz 2020 CDMA-WPT hardware, with the Ngo CISSbot as the earlier discrete-exchange analog. Combining these — per-robot reachability invariant, energy as the conserved network resource, depot as the privileged sink — is the territory.</p>
+              <p style="margin:8px 0 0 0">The robot-trophallaxis literature is the closest prior body of work in the mobile-robot-swarm setting. Kubo &amp; Melhuish 2004 showed in simulation that robots donating energy to one another can improve a group's performance even when transfer is lossy; the Ngo–Schiøler line (2006–2008) developed bio-inspired peer energy transfer among mobile robots, population-level energy-autonomy conditions, and a physical battery-exchange platform (the CISSbot); and the idea has been carried forward by the contemporaneous Witkowski 2007 vampire-bat simulation, the Kim &amp; Moon 2015 vision-guided wireless docking work, the CapBot supercapacitor platform (Liu et al. 2025), and the analytical charger–worker models of Miyauchi et al. 2024 and Rau et al. 2026. What none of it provides is a per-robot safety condition — distributable surplus is tracked at the population level or fixed by a planned schedule, not guaranteed to each individual as a return-to-depot invariant. Daymude et al. 2021 is the closest structural sibling: a self-stabilizing distributed algorithm in which one source feeds a collective through module-to-module relay — the graph-relay analog of depot-plus-V2V — but energy flows along a fixed lattice with no spatial mobility or distance-dependent transfer cost. Sindi et al. 2008 establish a cost-function analysis for a fixed energy-relay chain serving a leading robot, the closest precursor to the chain-safety geometry formalized here. On the control side, Fouad &amp; Beltrame 2022 is the closest existing work applying CBFs directly to per-robot battery sufficiency in a multi-robot system, but robots queue for a fixed station rather than transferring peer-to-peer in the field. The closest methodological precedent for lifting that to a network invariant is Ong–Capelli–Sabattini–Cortes 2023 (CBF on a network connectivity property); the closest precedent for the hybrid, rendezvous-triggered character of V2V is the Xiao–Belta–Cassandras event-triggered CBF line; the closest physical precedent for P2P energy transfer in motion is Chakraborty et al. 2022 and the Sarin &amp; Avestruz 2020 CDMA-WPT hardware, with the Ngo CISSbot as the earlier discrete-exchange analog. Combining these — per-robot reachability invariant, energy as the conserved network resource, depot as the privileged sink — is the territory.</p>
 
               <p style="margin:8px 0 4px 0">Four further openings sit just past it:</p>
               <ul style="margin:0 0 0 1.2em; padding:0; font-size:inherit; line-height:1.55">
                 <li style="margin-bottom:6px"><strong>Relocatable depot.</strong> Central-place foraging theory, the multiple-/dynamic-depot robot algorithms, and the Marsubot Society (Matusiak et al. 2009, where a parent robot acts as a mobile depot) all point toward replicating or relocating the privileged sink — which is what the refueler shells begin to do.</li>
                 <li style="margin-bottom:6px"><strong>Emergent refueler role.</strong> The refueler role is assigned in advance here, whereas the self-assembly and encounter-driven walling literatures suggest it could instead emerge — a worker latching into a held-station refueler, or into an energy-carrying phalanx reaching outward from the depot, from nothing more than its position in the help-feasibility graph and the traffic through it.</li>
                 <li style="margin-bottom:6px"><strong>Layered safety.</strong> The safety invariant need not be absolute: precision rescue in <em>Cataglyphis</em> and patient-initiated retrieval in <em>Megaponera</em> treat stranded individuals as recoverable failures rather than invariant breaches, pointing toward a framing in which the chain-safe V2V condition is the strong-safety mode and a separate rescue layer handles its failures within bounded time.</li>
-                <li style="margin-bottom:6px"><strong>Fairness in refueler allocation.</strong> Once refueler robots are the constrained resource rather than a fixed charging station, the question of equitable service across a heterogeneous fleet becomes live. Ziouzios et al. 2025 treat this for fixed-station UGV fleets; the analogous problem for a V2V swarm — which field robot gets the next available refueler, and whether the allocation is fair across robot types with different energy demands — is open.</li>
+                <li style="margin-bottom:6px"><strong>Fairness in refueler allocation.</strong> Once refueler robots are the constrained resource rather than a fixed charging station, the question of equitable service across a heterogeneous fleet becomes live. Ziouzios et al. 2025 treat this for fixed-station UGV fleets, and Wang &amp; Su 2023 give an envy-free online auction for allocating vehicle-mounted mobile chargers among competing UAVs; the analogous problem for a V2V swarm — which field robot gets the next available refueler, and whether the allocation is fair across robot types with different energy demands — is open.</li>
               </ul>
               <p style="margin:6px 0 0 0">None of these are represented in the simulator, and none need to be, but all are where the literature points.</p>
             </p>
@@ -6621,6 +6741,65 @@ function downloadRWBib() {
   bib += '% Generated from live widget DOM — re-download to get updated entries\n\n';
   let curSection = '', curSubsection = '';
 
+  // Escape text for a BibTeX field so it works with classic BibTeX as well
+  // as Biber. Accented and other non-ASCII letters become braced LaTeX
+  // macros (Gro{\ss}, H{\"o}lldobler), which BibTeX treats as one "special
+  // character" when it sorts, abbreviates, or changes case; dashes become
+  // -- and ---; and LaTeX's special characters are escaped. Apply it only to
+  // text fields, never to doi or eprint, which styles typeset as URLs.
+  function texEscape(str) {
+    const LITERAL = {
+      '\\': '{\\textbackslash}', '&': '\\&', '%': '\\%', '#': '\\#',
+      '_': '\\_', '$': '\\$', '~': '{\\textasciitilde}', '^': '{\\textasciicircum}',
+      'ß': '{\\ss}', 'ø': '{\\o}', 'Ø': '{\\O}', 'æ': '{\\ae}', 'Æ': '{\\AE}',
+      'œ': '{\\oe}', 'Œ': '{\\OE}', 'å': '{\\aa}', 'Å': '{\\AA}',
+      'ł': '{\\l}', 'Ł': '{\\L}', 'ı': '{\\i}',
+      '–': '--', '—': '---', '‘': '`', '’': "'", '“': '``', '”': "''",
+      '…': '{\\ldots}', '\u00a0': '~',
+    };
+    // Combining mark -> accent command.
+    const ACCENT = {
+      '\u0300': '`', '\u0301': "'", '\u0302': '^', '\u0303': '~', '\u0304': '=',
+      '\u0306': 'u', '\u0307': '.', '\u0308': '"', '\u030a': 'r', '\u030b': 'H',
+      '\u030c': 'v', '\u0327': 'c', '\u0328': 'k',
+    };
+    let out = '';
+    for (const ch of str.normalize('NFC')) {
+      if (LITERAL[ch] !== undefined) { out += LITERAL[ch]; continue; }
+      if (ch.charCodeAt(0) < 128)    { out += ch; continue; }
+      const parts = [...ch.normalize('NFD')];
+      const cmd   = parts.length === 2 ? ACCENT[parts[1]] : undefined;
+      if (cmd && /^[A-Za-z]$/.test(parts[0])) {
+        // An accent above i or j goes on the dotless form: {\'\i}.
+        const above = !'ck'.includes(cmd);
+        const base  = above && /^[ij]$/.test(parts[0]) ? '\\' + parts[0] : parts[0];
+        out += /^[A-Za-z]$/.test(cmd) ? `{\\${cmd}{${base}}}` : `{\\${cmd}${base}}`;
+      } else {
+        out += ch;   // no ASCII form: left as UTF-8 (fine under Biber)
+      }
+    }
+    return out;
+  }
+
+  // Convert an APA author list ("Last, F. M., Last, F., & Last, F.") into
+  // BibTeX form ("Last, F. M. and Last, F. and Last, F."). A token made only
+  // of initials is joined to the surname before it.
+  function bibAuthors(raw) {
+    const isInitials = t => /^(?:\p{Lu}\.[\s-]?)+$/u.test(t);
+    const toks = raw.replace(/\s*&\s*/g, ' ').split(/,\s*/)
+      .map(t => t.trim()).filter(Boolean);
+    const names = [];
+    for (let i = 0; i < toks.length; i++) {
+      if (i + 1 < toks.length && isInitials(toks[i + 1])) {
+        names.push(`${toks[i]}, ${toks[i + 1]}`);
+        i++;
+      } else {
+        names.push(toks[i]);
+      }
+    }
+    return names.join(' and ');
+  }
+
   // Helper: process one .ref element into a BibTeX entry string.
   function refToBib(ref) {
     const ce = ref.querySelector('.cite');
@@ -6629,58 +6808,76 @@ function downloadRWBib() {
 
     const yearM = cite.match(/\((\d{4}[a-z]?)\)/);
     const year  = yearM ? yearM[1] : '????';
-    const doiM  = cite.match(/doi:(10\.[^\s)\]]+)/i);
-    const doi   = doiM ? doiM[1].replace(/\.$/, '') : '';
-    const arXivM = cite.match(/arXiv[:\s]+([\d.]+)/i);
+    // A DOI may itself contain parentheses (e.g. S0921-8890(96)00069-3), so
+    // take the whole token and drop only trailing punctuation or an
+    // unbalanced closing parenthesis.
+    const doiM  = cite.match(/doi:(10\.\S+)/i);
+    let doi     = doiM ? doiM[1].replace(/[.,;\]]+$/, '') : '';
+    const count = (str, ch) => str.split(ch).length - 1;
+    while (doi.endsWith(')') && count(doi, ')') > count(doi, '(')) doi = doi.slice(0, -1);
+    const arXivM = cite.match(/arXiv[:\s]+(\d{4}\.\d{4,5})/i);
     const arxiv  = arXivM ? arXivM[1] : '';
     const authorsRaw = cite.split(/\s*\(\d{4}[a-z]?\)/)[0].trim().replace(/[,\s]+$/, '');
     const afterYear  = cite.split(/\(\d{4}[a-z]?\)\.\s*/)[1] || '';
     const titleM = afterYear.match(/^(.*?)\.\s+(?=[A-Z*]|In\s)/);
     const title  = titleM ? titleM[1].trim() : afterYear.split(/\.\s+/)[0].trim();
     let venue = '';
-    ce.querySelectorAll('em').forEach(em => { if (!venue) venue = em.textContent.trim(); });
-    const volM   = afterYear.match(/,\s*(\d+)\((\d+)\)/);
+    // The venue is the last <em> in the citation; earlier ones are italic
+    // species or genus names inside the title.
+    ce.querySelectorAll('em').forEach(em => { venue = em.textContent.trim(); });
+    // Volume, with an optional issue: ", 31, " or ", 29(1–2), ".
+    const volM   = afterYear.match(/,\s*(\d+)(?:\(([^)]+)\))?,\s/);
     const vol    = volM ? volM[1] : '';
-    const num    = volM ? volM[2] : '';
+    const num    = volM && volM[2] ? volM[2].replace(/[–-]/g, '--') : '';
     const pagesM = afterYear.match(/[,\s](\d+)[–\-](\d+)/);
     const pages  = pagesM ? `${pagesM[1]}--${pagesM[2]}` : '';
 
     const lc = afterYear.toLowerCase();
     const bookSignals = /\bIn\s+\S.*\(Eds?\.\)/;
-    const confSignals = /\b(proceedings|conference|symposium|workshop|congress|meeting|iros|icra|ral|cdc|acc|smc|cira|icsmc|epe\b|tencon|spie|dars)\b/;
+    const confSignals = /\b(proceedings|conference|symposium|workshop|congress|meeting|iros|icra|ral|cdc|acc|smc|cira|icsmc|epe\b|tencon|spie|dars|lecture notes)\b/;
+    // Journals whose names begin "Proceedings of", which are not conferences.
+    const journalSignals = /^proceedings of the (national academy of sciences|ieee$|royal society)/i;
     let entryType;
     if      (bookSignals.test(afterYear)) entryType = 'incollection';
+    else if (journalSignals.test(venue))  entryType = 'article';
     else if (confSignals.test(lc))        entryType = 'inproceedings';
-    else if (arxiv && !venue)             entryType = 'misc';
+    else if (arxiv && (!venue || /^arxiv/i.test(venue))) entryType = 'misc';
     else if (venue)                       entryType = 'article';
     else                                  entryType = 'misc';
 
     const firstSurname = authorsRaw.split(',')[0].trim()
-      .split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, '');
+      .split(/\s+/).pop().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
     let key = `${firstSurname}${year}`;
     keyCounts[key] = (keyCounts[key] || 0) + 1;
     if (keyCounts[key] > 1) key += String.fromCharCode(96 + keyCounts[key]);
 
-    let what = '';
+    // The annotations (What, then Gap or Inspiration) go in full as %
+    // comments above the entry rather than in a note field, which most
+    // styles would print in the reference list. Classic BibTeX skips text
+    // outside entries only up to the next "@", so any "@" is spelled out.
+    let annots = '';
     ref.querySelectorAll('.annot').forEach(a => {
-      if (a.querySelector('.tag-what') && !what)
-        what = stripHtml(a).replace(/^What\s*/, '').trim();
+      const tagEl = a.querySelector('.tag');
+      const label = tagEl ? tagEl.textContent.trim() : '';
+      const text  = stripHtml(a).trim().slice(label.length).trim()
+        .replace(/@/g, ' (at) ');
+      if (label && text) annots += wrapComment(`${label}: ${text}`);
     });
-    const note = what.length > 140 ? what.substring(0, 140) + '...' : what;
 
-    let entry = `@${entryType}{${key},\n`;
-    entry += `  author    = {${authorsRaw}},\n`;
-    entry += `  title     = {{${title}}},\n`;
-    if (entryType === 'article')       entry += `  journal   = {${venue}},\n`;
-    if (entryType === 'inproceedings') entry += `  booktitle = {${venue}},\n`;
-    if (entryType === 'incollection')  entry += `  booktitle = {${venue}},\n`;
+    let entry = annots + `@${entryType}{${key},\n`;
+    entry += `  author    = {${texEscape(bibAuthors(authorsRaw))}},\n`;
+    entry += `  title     = {{${texEscape(title)}}},\n`;
+    if (entryType === 'article')       entry += `  journal   = {${texEscape(venue)}},\n`;
+    if (entryType === 'inproceedings') entry += `  booktitle = {${texEscape(venue)}},\n`;
+    if (entryType === 'incollection')  entry += `  booktitle = {${texEscape(venue)}},\n`;
     if (vol)   entry += `  volume    = {${vol}},\n`;
     if (num)   entry += `  number    = {${num}},\n`;
     if (pages) entry += `  pages     = {${pages}},\n`;
     entry +=   `  year      = {${year}},\n`;
     if (doi)   entry += `  doi       = {${doi}},\n`;
     if (arxiv && entryType === 'misc') entry += `  eprint    = {${arxiv}},\n  archivePrefix = {arXiv},\n`;
-    if (note)  entry += `  note      = {${note}},\n`;
     entry += `}\n\n`;
     return entry;
   }
@@ -6750,15 +6947,15 @@ function downloadRWBib() {
       const title = stripHtml(node).trim();
       curSection    = title;
       curSubsection = '';
-      const bar = '%' + ' ='.repeat(38);
-      bib += `${bar}\n% ${title}\n${bar}\n\n`;
+      const bar = '%' + ' ='.repeat(35);
+      bib += `${bar}\n${wrapComment(title)}${bar}\n\n`;
 
     // Subsection block
     } else if (tag === 'div' && cls.includes('ref-section')) {
       const h4 = node.querySelector(':scope > h4');
       if (h4) {
         curSubsection = stripHtml(h4).trim();
-        bib += `% -- ${curSubsection}\n\n`;
+        bib += wrapComment(`-- ${curSubsection}`) + '\n';
       }
       // Subsection lede (p directly inside ref-section, before the refs)
       node.querySelectorAll(':scope > p').forEach(p => {
