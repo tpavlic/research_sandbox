@@ -6860,11 +6860,16 @@ function downloadRWBib() {
     else if (venue)                       entryType = 'article';
     else                                  entryType = 'misc';
 
-    const firstSurname = authorsRaw.split(',')[0].trim()
-      .split(/\s+/).pop().toLowerCase()
+    // Key = surname + year + first significant title word (Google Scholar
+    // style), so a key depends only on its own paper, not on what else is
+    // on the page. A letter is added only if two papers still collide.
+    const foldKey = w => w.toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
-    let key = `${firstSurname}${year}`;
+      .replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
+    const firstSurname = foldKey(authorsRaw.split(',')[0].trim().split(/\s+/).pop()).replace(/[0-9]/g, '');
+    const KEY_STOP = new Set(['a', 'an', 'the', 'on', 'of', 'in', 'for', 'to', 'and', 'with', 'by', 'at', 'from', 'via', 'toward', 'towards', 'into']);
+    const titleWord = title.split(/\s+/).map(foldKey).find(w => w && !KEY_STOP.has(w)) || '';
+    let key = `${firstSurname}${year}${titleWord}`;
     keyCounts[key] = (keyCounts[key] || 0) + 1;
     if (keyCounts[key] > 1) key += String.fromCharCode(96 + keyCounts[key]);
 
