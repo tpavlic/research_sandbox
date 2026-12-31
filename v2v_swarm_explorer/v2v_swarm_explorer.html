@@ -174,7 +174,7 @@ aside { grid-area: aside; }
   .metrics-row {
     grid-template-columns: 1fr;
   }
-  /* Restore SoC canvas to its original fixed height on narrow — without
+  /* Restore SoC canvas to its original fixed height on narrow screens; without
      this it would auto-scale to width using its 300:86 aspect ratio and
      become enormous in single-column layout. */
   #socHist { flex: none; height: 86px; }
@@ -410,7 +410,7 @@ label[data-tooltip]:hover,
 /* Tooltip box is rendered by JS as a single body-level element (.js-tooltip),
    so it can never be clipped or mis-stacked by control-panel ancestors the way
    a :hover::after pseudo-element can (and it works over SVG too). The affordance
-   styles above — dotted underline + help cursor — still apply. */
+   styles above (dotted underline + help cursor) still apply. */
 .js-tooltip {
   position: fixed;
   z-index: 99999;
@@ -659,7 +659,7 @@ input[type="range"] {
   margin: 14px 0 8px 0;
 }
 .explainer .ref-section h4:first-of-type { margin-top: 6px; }
-/* Top-level Related-Work section header (Biology / Engineering) — bigger,
+/* Top-level Related-Work section header (Biology / Engineering): bigger,
    forest-green, and underlined so it reads as a section break and not as
    another sub-category alongside Battery-aware CBFs etc. */
 .explainer h4.rw-major-section {
@@ -705,7 +705,7 @@ input[type="range"] {
   /* Position-based layout for the tag: absolute-positioned tag + padded prose.
      The earlier flex layout fragmented the prose into separate flex items at
      every <em> boundary, stranding italicized phrases (species names etc.)
-     into their own oddly-placed columns. */
+     into their own oddly placed columns. */
   position: relative;
   padding-left: 88px;
 }
@@ -805,7 +805,7 @@ input[type="range"] {
 }
 .rw-dl-btn:hover { background: var(--paper-dark); border-color: var(--accent); }
 
-/* RW reading typography — roomier than the legend panel */
+/* RW reading typography: roomier than the legend panel */
 .rw-view .explainer {
   font-size: 14px;
   line-height: 1.62;
