@@ -673,6 +673,20 @@ input[type="range"] {
   margin: 28px 0 14px 0;
 }
 .explainer h4.rw-major-section:first-of-type { margin-top: 10px; }
+/* Section link: shown on hover or keyboard focus, and always faintly on
+   touch screens, which have no hover. */
+.explainer h4 .rw-anchor {
+  margin-left: 0.4em;
+  color: var(--ink-faint);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.explainer h4:hover .rw-anchor,
+.explainer h4 .rw-anchor:focus-visible { opacity: 1; }
+.explainer h4 .rw-anchor:hover { color: var(--accent-link); text-decoration: underline; }
+@media (hover: none) { .explainer h4 .rw-anchor { opacity: 0.5; } }
 .explainer .ref {
   margin-bottom: 12px;
   padding-left: 12px;
@@ -1366,14 +1380,14 @@ input[type="range"] {
               The literature this work draws on splits into two strands. The first is the <strong>biological precedent</strong>: social insect colonies that have organized cooperative energy transfer around a central nest for far longer than engineering has had vehicles. The second is the <strong>engineering literature</strong> on formal safety frameworks for multi-robot operations, which is gradually catching up to that precedent without yet stitching the network-safety invariant fully together. A closing synthesis draws the two together: what robot energy sharing has been shown to do, the gap that remains, and where the literature points next.
             </p>
 
-            <h4 class="rw-major-section">Biological inspiration: trophallaxis, spatial foraging, self-assembly, rescue behavior, and central-place theory</h4>
+            <h4 class="rw-major-section" id="rw-biology">Biological inspiration: trophallaxis, spatial foraging, self-assembly, rescue behavior, and central-place theory<a class="rw-anchor" href="#rw-biology" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
             <p style="margin-top: 0; margin-bottom: 14px; color: var(--ink-soft); font-size: 13px;">
               Energy circulates in ant colonies through mouth-to-mouth liquid exchange (trophallaxis), in-nest storage castes (repletes), and spatially structured forager deployment. When the collective demands it, individuals also abandon the primary task altogether to become living structure, as in army-ant bridges and walls or fire-ant rafts, or to retrieve a trapped or injured nestmate from the field. These are the structural elements this work is trying to formalize for robotic swarms. The papers below establish that natural precedent and motivate the heterogeneous "refueler" mode in particular, which asks whether peer-to-peer energy transfer needs division of labor (in role or in space) and whether that division might arise on its own, from an agent's position in the help graph, rather than being assigned in advance. Underneath all of it sits central-place foraging theory, the optimal-foraging account of how the distance to a home or replenishment point modulates the value of foraging beyond it. That point need not be the depot: a helper met in the field can act as a mobile, relational central place, and so the same distance-modulates-value logic may recur at more than one scale rather than attaching to the depot alone. When those mobile helpers fall out of reach and a worker is left stranded or injured, some species answer with a further structural layer: precisely directed rescue by specialized first responders, a retrieval mode that activates only after ordinary sharing has failed.
             </p>
 
             <div class="ref-section">
-              <h4>Trophallaxis and colony-level energy regulation</h4>
+              <h4 id="rw-bio-trophallaxis">Trophallaxis and colony-level energy regulation<a class="rw-anchor" href="#rw-bio-trophallaxis" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1409,7 +1423,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Spatial cooperative foraging and stationary relays</h4>
+              <h4 id="rw-bio-spatial-foraging">Spatial cooperative foraging and stationary relays<a class="rw-anchor" href="#rw-bio-spatial-foraging" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1445,7 +1459,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Self-assembled structures and task diversion</h4>
+              <h4 id="rw-bio-self-assembly">Self-assembled structures and task diversion<a class="rw-anchor" href="#rw-bio-self-assembly" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1481,7 +1495,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Rescue behavior in social insects</h4>
+              <h4 id="rw-bio-rescue">Rescue behavior in social insects<a class="rw-anchor" href="#rw-bio-rescue" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1517,7 +1531,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Central-place foraging theory</h4>
+              <h4 id="rw-bio-central-place">Central-place foraging theory<a class="rw-anchor" href="#rw-bio-central-place" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1536,14 +1550,14 @@ input[type="range"] {
               </div>
             </div>
 
-            <h4 class="rw-major-section">Engineering literature related to energy-safe multi-robot operations</h4>
+            <h4 class="rw-major-section" id="rw-engineering">Engineering literature related to energy-safe multi-robot operations<a class="rw-anchor" href="#rw-engineering" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
             <p style="margin-top: 0;">
               Much of the engineering side of this problem sits where three established themes meet, each addressing a piece of it without joining the pieces into a network-safety invariant: (1) <strong>energy as a state to be safety-managed</strong> in multi-robot operations, including the closely related rendezvous-recharging and peer-to-peer power-transfer literatures; (2) <strong>network properties as motion-controlled invariants</strong>, where the canonical case is communication connectivity preserved by the proximity graph; and (3) the recent <strong>methodological lift of CBFs from individual to graph-structured safety</strong>. The research opening lies between these themes, in a graph-theoretic, energy-aware extension of CBF safety where the invariant lives on the help graph rather than on individual robots. Its anchors are the CBF foundations (Ames et al., 2017), extended to high-relative-degree, adaptive, and event-triggered safety (Xiao &amp; Belta, 2022; Xiao et al., 2022, 2023); the battery treated as a CBF (Notomista et al., 2018); rendezvous planning for recharging (Mathew et al., 2015), which builds on dynamic vehicle routing (Bullo et al., 2011) and its energy-aware extensions (Cassandras et al., 2013; Pourazarm et al., 2016); and wireless charging that balances energy among mobile peers (Nikoletseas et al., 2017). Two further strands bear on questions the safety framing alone does not answer: bio-inspired <strong>central-place and multiple-place foraging</strong>, which treats the depot itself as something that can be replicated or relocated, and <strong>encounter-driven self-assembly</strong>, which shows how an agent can latch into a structural role from purely local cues and so suggests how refuelers might emerge rather than be assigned.
             </p>
 
             <div class="ref-section">
-              <h4>Battery-aware control barrier functions</h4>
+              <h4 id="rw-battery-cbf">Battery-aware control barrier functions<a class="rw-anchor" href="#rw-battery-cbf" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1595,7 +1609,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>High-order, adaptive, and event-triggered control barrier functions</h4>
+              <h4 id="rw-hocbf">High-order, adaptive, and event-triggered control barrier functions<a class="rw-anchor" href="#rw-hocbf" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1623,7 +1637,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Persistent monitoring with battery / refueling constraints</h4>
+              <h4 id="rw-persistent-monitoring">Persistent monitoring with battery / refueling constraints<a class="rw-anchor" href="#rw-persistent-monitoring" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1715,7 +1729,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Mobile charging stations / tanker robots</h4>
+              <h4 id="rw-mobile-chargers">Mobile charging stations / tanker robots<a class="rw-anchor" href="#rw-mobile-chargers" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1783,7 +1797,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Robot trophallaxis: peer-to-peer sharing models</h4>
+              <h4 id="rw-trophallaxis-p2p">Robot trophallaxis: peer-to-peer sharing models<a class="rw-anchor" href="#rw-trophallaxis-p2p" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1859,7 +1873,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Robot trophallaxis: dedicated chargers serving workers</h4>
+              <h4 id="rw-trophallaxis-chargers">Robot trophallaxis: dedicated chargers serving workers<a class="rw-anchor" href="#rw-trophallaxis-chargers" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1879,7 +1893,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Robot-to-robot energy-transfer hardware</h4>
+              <h4 id="rw-transfer-hardware">Robot-to-robot energy-transfer hardware<a class="rw-anchor" href="#rw-transfer-hardware" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1915,7 +1929,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Long-term autonomy and energy management in multi-robot systems</h4>
+              <h4 id="rw-long-term-autonomy">Long-term autonomy and energy management in multi-robot systems<a class="rw-anchor" href="#rw-long-term-autonomy" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1975,7 +1989,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Central-place and multiple-place foraging in robot swarms</h4>
+              <h4 id="rw-robot-central-place">Central-place and multiple-place foraging in robot swarms<a class="rw-anchor" href="#rw-robot-central-place" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -1995,7 +2009,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Encounter-driven self-assembly and role switching in robot swarms</h4>
+              <h4 id="rw-robot-self-assembly">Encounter-driven self-assembly and role switching in robot swarms<a class="rw-anchor" href="#rw-robot-self-assembly" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -2007,7 +2021,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Peer-to-peer wireless power transfer in mobile networks</h4>
+              <h4 id="rw-p2p-wpt">Peer-to-peer wireless power transfer in mobile networks<a class="rw-anchor" href="#rw-p2p-wpt" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -2067,7 +2081,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Energy/charging-aware EV routing and V2V power transfer</h4>
+              <h4 id="rw-ev-routing-v2v">Energy/charging-aware EV routing and V2V power transfer<a class="rw-anchor" href="#rw-ev-routing-v2v" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -2111,7 +2125,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Connectivity-preserving multi-agent control</h4>
+              <h4 id="rw-connectivity">Connectivity-preserving multi-agent control<a class="rw-anchor" href="#rw-connectivity" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -2163,7 +2177,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>MANET / VANET network-invariant maintenance through motion</h4>
+              <h4 id="rw-manet-vanet">MANET / VANET network-invariant maintenance through motion<a class="rw-anchor" href="#rw-manet-vanet" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -2183,7 +2197,7 @@ input[type="range"] {
             </div>
 
             <div class="ref-section">
-              <h4>Networked / distributed CBFs and graph-level safety</h4>
+              <h4 id="rw-networked-cbf">Networked / distributed CBFs and graph-level safety<a class="rw-anchor" href="#rw-networked-cbf" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
               <div class="ref">
                 <div class="cite">
@@ -2210,20 +2224,20 @@ input[type="range"] {
               </div>
             </div>
 
-            <h4 class="rw-major-section">Synthesis: what energy sharing has shown, and what remains open</h4>
+            <h4 class="rw-major-section" id="rw-synthesis">Synthesis: what energy sharing has shown, and what remains open<a class="rw-anchor" href="#rw-synthesis" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
-            <h4 class="rw-subhead">What energy sharing has been shown to do</h4>
+            <h4 class="rw-subhead" id="rw-synthesis-shown">What energy sharing has been shown to do<a class="rw-anchor" href="#rw-synthesis-shown" aria-label="Link to this section" title="Link to this section">#</a></h4>
             <p style="margin:0">Sharing never adds energy. It only moves energy from one robot to another, and transfer losses and the time taken up by meetings both come out of the energy the group already has. The robot-trophallaxis simulations show that moving it keeps more of a group working. With one fixed charger and no sharing, adding robots soon reduced how many survived because collisions use energy; with seven of eight sharing rules, the number of survivors instead grew with the group, and each robot needed a far smaller battery (Melhuish &amp; Kubo, 2007). Sharing let a search line cover more ground when food was clumped, even with half of each transfer lost, but helped little when food was spread evenly, and giving early did better than waiting for a robot to run low and call for help (Kubo &amp; Melhuish, 2004). The gains were largest where food was sparsest (Moonjaita et al., 2018). The cleanest case has no space at all: in a group whose members find food by chance, sharing alone turned steady decline into survival, with no more energy coming in (Witkowski, 2007). In all four studies, a longer life is counted across the group. More robots survive, but no individual is guaranteed to.</p>
             <p style="margin:8px 0 0 0">The benefit is largest at range. Sharing can be pictured as a flow of energy from a charger out to the distant parts of the working area, so that remote workers seldom need to return; in one-dimensional examples, more sharing evens out energy across the area and narrows the spread between robots (Schiøler &amp; Ngo, 2008). The same flow appears as a gradient that thins with distance from the charger (Melhuish &amp; Kubo, 2007). Range is also where self-charging fails. With only a charging station, robots died when the area was enlarged because they were too far away to return; the authors added sharing to address this, and in their combined run no robot died in 2000 steps (Ngo &amp; Schiøler, 2007). Doubling the area in a related simulation still left some robots beyond everyone's reach (Ngo et al., 2007). Even a dedicated relay chain shows diminishing returns: with lossless transfer of whole batteries, n robots passing energy forward carry a lead robot 1 + 1/2 + … + 1/n battery ranges, so each added robot extends the reach less than the last (Sindi et al., 2008). Rau et al. (2026) provide the fairest test because they hold the swarm's total energy storage fixed. Under that constraint, chargers serving workers beat self-charging workers only when the trip to the work site is long (one leg using about 40% of a worker's charge), only when chargers store more energy than workers, and only within a band of charger capacity; for short trips, self-charging wins on both work done and energy efficiency. Turning a worker into a charger likewise never increases the work done (Miyauchi et al., 2024). Chargers helped there only as robots added to the workforce, and they raised energy efficiency only when they stored more than a worker and working took at least as much energy as moving.</p>
             <p style="margin:8px 0 0 0">The same costs recur across these papers: energy lost in transfer; time during which both robots stay powered but neither works; queues when a charger can serve only one worker at a time, which left some workers to run out while waiting (Miyauchi et al., 2024); and schedules that depend on perfect synchronization, which Rau et al. (2026) name as their model's main limitation.</p>
             <p style="margin:8px 0 0 0">Taken together, these results describe a tradeoff between reach and breadth, much like shaping an antenna's radiation pattern. With total energy fixed, pooling several robots' charge into a few carries work farther from the depot but reduces how many robots can work at once, and, like directivity in an antenna, the tradeoff helps only at long range. Adding dedicated shuttles corresponds to raising transmit power. Two benefits fall outside that picture. First, evening out energy between lucky and unlucky robots raises survival even when no energy travels farther, as in a model with no space at all (Witkowski, 2007), and that is closer to pooling risk than to directing it. Second, every sharing policy studied so far is fixed: either a planned schedule (Miyauchi et al., 2024; Rau et al., 2026) or a local rule applied whenever two robots meet, much like a fixed beam. Sharing that directs energy to where it is needed could follow demand as it moves, and the coverage given up at one moment would then not be given up for good.</p>
 
-            <h4 class="rw-subhead">The gap</h4>
+            <h4 class="rw-subhead" id="rw-synthesis-gap">The gap<a class="rw-anchor" href="#rw-synthesis-gap" aria-label="Link to this section" title="Link to this section">#</a></h4>
             <p style="margin:0">No paper yet shows robots sharing directly with one another, rather than through a dedicated group of chargers, in a way that lets a swarm work beyond its members' solo range, and none makes that comparison with total resources held fixed. The one partial exception is a fixed relay chain designed to keep a single lead robot powered beyond its solo range, assessed in simulation and in experiments with an in-house robot (Sindi et al., 2008). The direct-sharing results come from grid simulations with random motion and count survival across the group, with no guarantee for any one robot, and the Ngo–Schiøler simulations report single runs of five or six robots (Ngo &amp; Schiøler, 2007; Ngo et al., 2007). Hardware such as the CISSbot (Ngo &amp; Schiøler, 2008), CapBot (Liu et al., 2025), vision-guided wireless docking (Kim &amp; Moon, 2015), and an AGV transfer system (Zhang, Chen, et al., 2025) shows that robots can physically pass energy to one another, but no hardware study measures how much longer or farther a whole swarm then operates. A fixed-storage comparison of work done and energy efficiency against distance from the depot, like that of Rau et al. (2026), is the natural test of whether a sharing rule lets a swarm exceed what self-charging robots can already do.</p>
             <p style="margin:8px 0 0 0">More broadly, despite the natural precedent above, the engineering literature has yet to formalize an analogous safety framework. No surveyed work simultaneously provides (a) every robot performing both the primary task and donating energy, (b) safety as a closure property of the energy-aware proximity graph rather than of individual agents, and (c) the CBF and forward-invariance machinery lifted from a single-agent state variable to a network invariant. The robot-trophallaxis simulations already have (a) because every robot in them both works and gives; (b) and (c) appear in none of them, and that conjunction is the gap a contribution should aim to fill.</p>
               <p style="margin:8px 0 0 0">The robot-trophallaxis literature is the closest prior body of work in the mobile-robot-swarm setting. It began with two simulation studies presented in 2004 (Kubo &amp; Melhuish, 2004; Melhuish &amp; Kubo, 2007). The Ngo–Schiøler line (2006–2008) then developed battery exchange between mobile robots, with a rule that lets any robot act as a mobile charger, small simulations of that rule, a Markov model of how energy spreads over space (Schiøler &amp; Ngo, 2008), and a physical battery-exchange platform, the CISSbot (Ngo &amp; Schiøler, 2008). Other work has carried the idea forward: a vampire-bat simulation from the same period (Witkowski, 2007), vision-guided wireless docking (Kim &amp; Moon, 2015), threshold-defined donor and recipient roles (Moonjaita et al., 2018), the CapBot supercapacitor platform (Liu et al., 2025), and analytical charger–worker models (Miyauchi et al., 2024; Rau et al., 2026). None of it provides a per-robot safety guarantee. Surplus is tracked at the population level, shared by rules that compare two robots' energy or apply fixed energy thresholds, or fixed by a planned schedule. The Ngo–Schiøler rule comes closest to a reachability check: a robot in need subtracts travel costs before choosing between the station and a helper, and one that cannot reach the station stops and waits for rescue (Ngo et al., 2007, 2008). Even there, a helper gives whenever it holds more than a fixed amount, with no check that it can still get home, and robots beyond everyone's reach still died. None of these rules assures each individual a way back to the depot. The closest structural sibling is a self-stabilizing distributed algorithm in which one source feeds a collective through module-to-module relay, a graph-relay analog of a depot with V2V sharing (Daymude et al., 2021); there, though, energy flows along a fixed lattice with no spatial mobility or distance-dependent transfer cost. A cost-function analysis of a fixed energy-relay chain serving a leading robot (Sindi et al., 2008) is the closest precursor to the chain-safety geometry formalized here. On the control side, the closest existing work applies CBFs directly to per-robot battery sufficiency in a multi-robot system, but its robots queue for a fixed station rather than passing energy peer to peer in the field (Fouad &amp; Beltrame, 2022). The closest methodological precedent for lifting that guarantee to a network invariant is a CBF design for maintaining network connectivity (Ong et al., 2023), and the closest precedent for the hybrid, rendezvous-triggered character of V2V is event-triggered control for safety-critical systems (Xiao et al., 2023). The closest physical precedents for peer-to-peer energy transfer in motion are charging electric vehicles en route (Chakraborty et al., 2022) and code-division wireless power transfer for energy sharing in robot swarms (Sarin &amp; Avestruz, 2020), with the CISSbot as the earlier discrete-exchange analog and CapBot as the closest swarm-robot platform for fast peer-to-peer transfer. No existing work combines these elements: a per-robot reachability invariant, energy treated as a conserved network resource, and the depot as the privileged sink.</p>
 
-            <h4 class="rw-subhead">Openings beyond the gap</h4>
+            <h4 class="rw-subhead" id="rw-synthesis-openings">Openings beyond the gap<a class="rw-anchor" href="#rw-synthesis-openings" aria-label="Link to this section" title="Link to this section">#</a></h4>
             <p style="margin:0 0 4px 0">Five open problems lie just past that gap.</p>
             <ul style="margin:0 0 0 1.2em; padding:0; font-size:inherit; line-height:1.55">
                 <li style="margin-bottom:6px"><strong>Relocatable depot.</strong> Several lines of work point toward replicating or relocating the privileged sink: central-place foraging theory; multiple- and dynamic-depot robot algorithms; the Marsubot Society, in which a parent robot acts as a mobile depot (Matusiak et al., 2009); and planners that drive mobile charging stations out to the robots (Diller et al., 2025; Huang et al., 2025; Porcelli et al., 2025; Yu et al., 2019). The simulator's refueler shells begin to do the same. Charging cells spread under the whole work area take replication to its limit (Arvin et al., 2018).</li>
@@ -6609,24 +6623,46 @@ function showSimTab() {
   try { history.replaceState(null, '', '#sim'); } catch (e) {}
 }
 
-function showRWTab() {
+// A Related Work section id named in a link, or null. Checked against the
+// headings actually on the page, so an unknown or stale hash is ignored.
+function rwSectionHeading(id) {
+  if (!id || !/^rw-[a-z0-9-]+$/.test(id)) return null;
+  const el = document.getElementById(id);
+  return el && el.tagName === 'H4' && rwView.contains(el) ? el : null;
+}
+
+// Opens the Related Work view, at the top or at the section whose heading id
+// is given, and records that in the address bar without adding history.
+function showRWTab(sectionId) {
   simView.style.display  = 'none';
   rwView.classList.add('visible');
   codeView.style.display = 'none';
   document.getElementById('tabSim').classList.remove('active');
   document.getElementById('tabRW').classList.add('active');
   currentCodeLang = null;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  try { history.replaceState(null, '', '#related-work'); } catch (e) {}
+  const heading = rwSectionHeading(sectionId);
+  if (heading) {
+    requestAnimationFrame(() => heading.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  try { history.replaceState(null, '', heading ? '#' + heading.id : '#related-work'); } catch (e) {}
 }
 
 document.getElementById('tabSim').addEventListener('click', (e) => { e.preventDefault(); showSimTab(); });
 document.getElementById('tabRW').addEventListener('click', (e) => { e.preventDefault(); showRWTab(); });
+rwView.addEventListener('click', (e) => {
+  const a = e.target.closest('a.rw-anchor');
+  if (!a) return;
+  e.preventDefault();
+  showRWTab(a.getAttribute('href').slice(1));
+});
 
 const V2V_TAB_HASHES = { sim: showSimTab, 'related-work': showRWTab };
 window.addEventListener('hashchange', () => {
   const tab = location.hash.slice(1);
   if (Object.prototype.hasOwnProperty.call(V2V_TAB_HASHES, tab)) V2V_TAB_HASHES[tab]();
+  else if (rwSectionHeading(tab)) showRWTab(tab);
 });
 
 function showCode(lang) {
@@ -6660,6 +6696,11 @@ function stripHtml(el) {
     const d = document.createElement('div');
     d.innerHTML = el;
     el = d;
+  }
+  // Leave out the "#" section links that sit inside Related Work headings.
+  if (el.querySelector && el.querySelector('.rw-anchor')) {
+    el = el.cloneNode(true);
+    el.querySelectorAll('.rw-anchor').forEach(a => a.remove());
   }
   return el.textContent || el.innerText || '';
 }
@@ -7138,6 +7179,7 @@ loop();
 {
   const initTab = location.hash.slice(1);
   if (Object.prototype.hasOwnProperty.call(V2V_TAB_HASHES, initTab) && initTab !== 'sim') V2V_TAB_HASHES[initTab]();
+  else if (rwSectionHeading(initTab)) showRWTab(initTab);
 }
 </script>
 <div style="max-width:1380px;margin:0 auto;padding:1rem 0 0;font-size:0.8rem;color:var(--ink-faint);text-align:center;">
