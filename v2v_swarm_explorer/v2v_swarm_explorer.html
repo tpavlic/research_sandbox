@@ -1561,7 +1561,7 @@ input[type="range"] {
             <h4 class="rw-major-section" id="rw-engineering">Engineering literature related to energy-safe multi-robot operations<a class="rw-anchor" href="#rw-engineering" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
             <p style="margin-top: 0;">
-              Much of the engineering side of this problem sits where three established themes meet, each addressing a piece of it without joining the pieces into a network-safety invariant: (1) <strong>energy as a state to be safety-managed</strong> in multi-robot operations, including the closely related rendezvous-recharging and peer-to-peer power-transfer literatures; (2) <strong>network properties as motion-controlled invariants</strong>, where the canonical case is communication connectivity preserved by the proximity graph; and (3) the recent <strong>methodological lift of CBFs from individual to graph-structured safety</strong>. The research opening lies between these themes, in a graph-theoretic, energy-aware extension of CBF safety where the invariant lives on the help graph rather than on individual robots. Its anchors are the CBF foundations (Ames et al., 2017), extended to high-relative-degree, adaptive, and event-triggered safety (Xiao &amp; Belta, 2022; Xiao et al., 2022, 2023); the battery treated as a CBF (Notomista et al., 2018); rendezvous planning for recharging (Mathew et al., 2015), which builds on dynamic vehicle routing (Bullo et al., 2011) and its energy-aware extensions (Cassandras et al., 2013; Pourazarm et al., 2016); and wireless charging that balances energy among mobile peers (Nikoletseas et al., 2017). Two further strands bear on questions the safety framing alone does not answer: bio-inspired <strong>central-place and multiple-place foraging</strong>, which treats the depot itself as something that can be replicated or relocated, and <strong>encounter-driven self-assembly</strong>, which shows how an agent can latch into a structural role from purely local cues and so suggests how refuelers might emerge rather than be assigned.
+              Much of the engineering side of this problem sits where three established themes meet, each addressing a piece of it without joining the pieces into a network-safety invariant: (1) <strong>energy as a state to be safety-managed</strong> in multi-robot operations, including the closely related rendezvous-recharging and peer-to-peer power-transfer literatures; (2) <strong>network properties as motion-controlled invariants</strong>, where the canonical case is communication connectivity preserved by the proximity graph; and (3) the recent <strong>methodological lift of CBFs from individual to graph-structured safety</strong>. The research opening lies between these themes, in a graph-theoretic, energy-aware extension of CBF safety where the invariant lives on the help graph rather than on individual robots. Its anchors are the CBF foundations (Ames et al., 2017), extended to high-relative-degree, adaptive, and event-triggered safety (Xiao &amp; Belta, 2022; Xiao et al., 2022, 2023); the battery treated as a CBF (Notomista et al., 2018); rendezvous planning for recharging (Mathew et al., 2015), which builds on dynamic vehicle routing (Bullo et al., 2011) and its energy-aware extensions (Cassandras et al., 2013; Pourazarm et al., 2016); and wireless charging that balances energy among mobile peers (Nikoletseas et al., 2017). Two further strands bear on questions the safety framing alone does not answer: bio-inspired <strong>central-place and multiple-place foraging</strong>, which treats the depot itself as something that can be replicated or relocated, and <strong>encounter-driven self-assembly</strong>, which shows how an agent can latch into a structural role from purely local cues and so suggests how refuelers might emerge rather than be assigned. A closing section, <strong>analogous engineering approaches</strong>, collects ideas from other branches of engineering that the synthesis uses by analogy.
             </p>
 
             <div class="ref-section">
@@ -2232,6 +2232,18 @@ input[type="range"] {
               </div>
             </div>
 
+            <div class="ref-section">
+              <h4 id="rw-analogous-engineering">Analogous engineering approaches<a class="rw-anchor" href="#rw-analogous-engineering" aria-label="Link to this section" title="Link to this section">#</a></h4>
+
+              <div class="ref">
+                <div class="cite">
+                  Balanis, C. A. (2016). <em>Antenna Theory: Analysis and Design</em> (4th ed.). John Wiley &amp; Sons.
+                </div>
+                <div class="annot"><span class="tag tag-what">What</span>The standard textbook on antenna analysis and design. Its treatment of the fundamental antenna parameters defines the radiation pattern, directivity, and gain. Because directivity compares the radiation intensity in one direction with its average over all directions, a pattern concentrated in some directions is weaker in others when the radiated power is fixed. The Friis transmission equation then makes the power received at a distance proportional to the transmitted power and to the gains of both antennas, falling with the square of the distance.</div>
+                <div class="annot"><span class="tag tag-gap">Gap</span>The source of the reach-versus-breadth analogy in the synthesis, not a result about robots. Radiated power is shared out across directions and thins with distance, whereas a robot's energy is used up by travel itself and moves between robots only when they meet. The analogy supplies vocabulary only: pooling energy into a few robots corresponds to directivity, spreading it evenly corresponds to an isotropic pattern, and adding dedicated shuttles corresponds to raising transmit power. It offers no model of energy transfer, mobility, or safety.</div>
+              </div>
+            </div>
+
             <h4 class="rw-major-section" id="rw-synthesis">Synthesis: what energy sharing has shown and what remains open<a class="rw-anchor" href="#rw-synthesis" aria-label="Link to this section" title="Link to this section">#</a></h4>
 
             <p style="margin:0">A battery-powered robot can work only as long as its charge lasts, and a robot working far from its charging point uses part of every charge just getting there and back. Most engineering work keeps each robot responsible for itself: robots return to a fixed depot or docking station when they run low, and planners schedule those returns around the task, as in persistent monitoring and rendezvous recharging. A second line of work brings energy to the robots, with tanker robots, dedicated chargers, or mobile charging stations that travel out to them. A third lets robots pass energy among themselves. It is called robot trophallaxis after the food sharing of social insects, which regulate a colony's energy around a central nest by passing food from one individual to another (Meurville &amp; LeBoeuf, 2021), and this excursion calls it V2V (vehicle-to-vehicle) energy sharing.</p>
@@ -2242,7 +2254,7 @@ input[type="range"] {
             <p style="margin:8px 0 0 0">The second benefit is range, and sharing matters most far from the charger. It can be pictured as a flow of energy from a charger out to the distant parts of the working area, which lets remote workers return less often; in one-dimensional examples, more sharing evens out energy across the area and narrows the spread between robots (Schiøler &amp; Ngo, 2008). The same flow appears as a gradient that thins with distance from the charger (Melhuish &amp; Kubo, 2007). Range is also where self-charging fails. With only a charging station, robots died when the area was enlarged because they were too far away to return; the authors added sharing to address this, and in their combined run no robot died in 2000 steps (Ngo &amp; Schiøler, 2007). Doubling the area in a related simulation still left some robots beyond everyone's reach (Ngo et al., 2007). Even a dedicated relay chain shows diminishing returns: with lossless transfer of whole batteries, n robots passing energy forward carry a lead robot 1 + 1/2 + … + 1/n battery ranges; each added robot extends the reach less than the last (Sindi et al., 2008).</p>
             <p style="margin:8px 0 0 0">Whether sharing beats self-charging at range, with resources held equal, has been tested only for dedicated chargers. Rau et al. (2026) provide the fairest test because they hold the swarm's total energy storage fixed. Under that constraint, chargers serving workers beat self-charging workers only when the trip to the work site is long (one leg using about 40% of a worker's charge), only when chargers store more energy than workers, and only within a band of charger capacity; for short trips, self-charging wins on both work done and energy efficiency. Turning a worker into a charger likewise never increases the work done (Miyauchi et al., 2024). Chargers helped there only as robots added to the workforce, and they raised energy efficiency only when they stored more than a worker and working took at least as much energy as moving.</p>
             <p style="margin:8px 0 0 0">These gains come with drawbacks that recur across the papers: energy lost in transfer; time during which both robots stay powered but neither works; queues when a charger can serve only one worker at a time, which left some workers to run out while waiting (Miyauchi et al., 2024); and schedules that depend on perfect synchronization, which Rau et al. (2026) name as their model's main limitation.</p>
-            <p style="margin:8px 0 0 0">Taken together, these results describe a tradeoff between reach and breadth, much like shaping an antenna's radiation pattern. With total energy fixed, pooling several robots' charge into a few carries work farther from the depot but reduces how many robots can work at once. As with a directional antenna, concentrating helps only where the broad pattern cannot reach, which for robots means far from the depot. Adding dedicated shuttles corresponds to raising transmit power. Two benefits fall outside that picture.</p>
+            <p style="margin:8px 0 0 0">Taken together, these results describe a tradeoff between reach and breadth, much like shaping an antenna's radiation pattern (Balanis, 2016). With total energy fixed, pooling several robots' charge into a few carries work farther from the depot but reduces how many robots can work at once. As with a directional antenna, concentrating helps only where the broad pattern cannot reach, which for robots means far from the depot. Adding dedicated shuttles corresponds to raising transmit power. Two benefits fall outside that picture.</p>
             <p style="margin:8px 0 0 0">First, evening out energy between lucky and unlucky robots raises survival even when no energy travels farther, as in a model with no space at all (Witkowski, 2007), and that is closer to pooling risk than to directing it. Social-insect colonies show the same effect: when foragers pool independent returns, intake per member strays less from its expected value as the group grows, which lowers the chance of a shortfall without raising the average (Wenzel &amp; Pickering, 1991). If robots follow the same statistics, this benefit should grow with the number of robots that can reach one another and shrink when their luck is correlated. It is easily confused with a second effect of scale: a larger group also meets food, or donors, more often, and when the waits between encounters are exponential, raising their rate shrinks their spread in the same proportion. Better survival in a larger swarm therefore does not by itself show that pooling is the cause.</p>
             <p style="margin:8px 0 0 0">Second, every sharing policy studied so far is fixed: either a planned schedule (Miyauchi et al., 2024; Rau et al., 2026) or a local rule applied whenever two robots meet, much like a fixed beam. Sharing that directs energy to where it is needed could follow demand as it moves, and the coverage given up at one moment would then not be given up for good. Social insects already share this way, with local rules and no central plan. Ant foragers unload to many nestmates in small portions, and the colony's intake rate emerges from how full each ant's crop is (Greenwald et al., 2018); how often a forager leaves the nest tracks the colony's hunger through a simple rule for moving inside it (Baltiansky et al., 2023); and honey bee foragers may learn how much pollen the colony needs from the protein that nurse bees feed them (Camazine et al., 1998). A V2V rule built the same way would set each transfer from what the robots involved carry and are asked for, not from a schedule or a fixed threshold.</p>
 
@@ -6913,7 +6925,7 @@ function downloadRWBib() {
     const authorsRaw = cite.split(/\s*\(\d{4}[a-z]?\)/)[0].trim().replace(/[,\s]+$/, '');
     const afterYear  = cite.split(/\(\d{4}[a-z]?\)\.\s*/)[1] || '';
     const titleM = afterYear.match(/^(.*?)\.\s+(?=[A-Z*]|In\s)/);
-    const title  = titleM ? titleM[1].trim() : afterYear.split(/\.\s+/)[0].trim();
+    let title    = titleM ? titleM[1].trim() : afterYear.split(/\.\s+/)[0].trim();
     let venue = '';
     // The venue is the last <em> in the citation; earlier ones are italic
     // species or genus names inside the title.
@@ -6937,6 +6949,22 @@ function downloadRWBib() {
     else if (arxiv && (!venue || /^arxiv/i.test(venue))) entryType = 'misc';
     else if (venue)                       entryType = 'article';
     else                                  entryType = 'misc';
+
+    // A whole book puts its italic title straight after the year, then an
+    // optional "(4th ed.)" and the publisher: "Title (4th ed.). Publisher."
+    let edition = '', publisher = '';
+    if (entryType !== 'incollection' && venue && afterYear.startsWith(venue)) {
+      entryType = 'book';
+      title = venue;
+      let rest = afterYear.slice(venue.length);
+      const edM = rest.match(/^\s*\((\d+)(?:st|nd|rd|th) ed\.\)/);
+      if (edM) {
+        const ORDINALS = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
+        edition = ORDINALS[+edM[1]] || edM[1];
+        rest = rest.slice(edM[0].length);
+      }
+      publisher = rest.replace(/^\.\s*/, '').split(/\s+doi:/i)[0].replace(/\.\s*$/, '').trim();
+    }
 
     // Key = surname + year + first significant title word (Google Scholar
     // style), so a key depends only on its own paper, not on what else is
@@ -6970,6 +6998,8 @@ function downloadRWBib() {
     if (entryType === 'article')       entry += `  journal   = {${texEscape(venue)}},\n`;
     if (entryType === 'inproceedings') entry += `  booktitle = {${texEscape(venue)}},\n`;
     if (entryType === 'incollection')  entry += `  booktitle = {${texEscape(venue)}},\n`;
+    if (edition)   entry += `  edition   = {${edition}},\n`;
+    if (publisher) entry += `  publisher = {${texEscape(publisher)}},\n`;
     if (vol)   entry += `  volume    = {${vol}},\n`;
     if (num)   entry += `  number    = {${num}},\n`;
     if (pages) entry += `  pages     = {${pages}},\n`;
